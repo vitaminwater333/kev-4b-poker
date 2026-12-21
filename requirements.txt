@@ -1,0 +1,8 @@
+# Poker study (Python 3.12 or 3.13)
+# Models: Kev (https://github.com/jaredpalmer/kev), used at commit 7405b72e73e2d24787f3720d162a21c974ff2ad2.
+#   git clone https://github.com/jaredpalmer/kev && cd kev && git checkout 7405b72 && uv sync
+#   That brings torch>=2.6,<2.9 (2.8.0 used), transformers>=5.17,<6 and peft>=0.21.
+#   Training needs src/patch_kev_train.py applied to kev/train.py; evaluation does not.
+pokerkit==0.7.6         # arena/, duel/, spin/ hand engine
+numpy>=2                # chart solvers and equity tables
+# Not on PyPI: postflop-solver (https://github.com/b-inary/postflop-solver, AGPL-3.0) and a Rust toolchain, for postflop/solver_cli

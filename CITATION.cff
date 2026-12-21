@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use these models or this code, please cite it as below."
+title: "kev-4b-poker: No-Limit Hold'em decisions from solvers and charts, on Kev-4B"
+type: software
+authors:
+  - name: "vitaminwater333"
+date-released: 2026-12-21
+license: Apache-2.0
+repository-code: "https://github.com/vitaminwater333/kev-4b-poker"
+keywords: [poker, texas-holdem, spin-and-go, distillation, decision-model, pokerbench]
+references:
+  - type: article
+    title: "PokerBench: Training Large Language Models to become Professional Poker Players"
+    authors:
+      - family-names: Zhuang
+        given-names: Richard
+    year: 2025
+    conference:
+      name: "AAAI 2025"
+    identifiers:
+      - type: other
+        value: "arXiv:2501.08328"

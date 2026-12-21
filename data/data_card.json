@@ -1,0 +1,16 @@
+{
+ "train_all": {
+  "n": 550040,
+  "half": 275020,
+  "sha256": "d89e5e006d46ad83",
+  "order": "preflop_train + postflop_train shuffled with seed 42"
+ },
+ "val_2k": {
+  "n": 2000,
+  "sha256": "bbd276d5f372ee4c"
+ },
+ "tests": {
+  "preflop": "976a525af79d5122",
+  "postflop": "b8a7d92ee656e531"
+ }
+}

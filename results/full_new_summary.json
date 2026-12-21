@@ -1,0 +1,20 @@
+{
+ "run": "/workspace/poker/runs/kev4b-full",
+ "tag": "full_new",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "preflopnew": {
+  "n": 1000,
+  "exact_match": 0.916,
+  "action_accuracy": 0.92,
+  "by_street": {
+   "preflop": {
+    "n": 1000,
+    "exact": 0.916,
+    "action": 0.92
+   }
+  },
+  "latency_ms_median": 144.3610719870776,
+  "latency_ms_p95": 166.7867589276284,
+  "wall_s": 147.15552878379822
+ }
+}

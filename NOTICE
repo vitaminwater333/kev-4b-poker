@@ -1,0 +1,12 @@
+kev-4b-poker: No-Limit Hold'em decisions from solvers and charts, on Kev-4B
+Copyright 2026 the authors of this repository. Licensed under the Apache License, Version 2.0.
+
+This project builds on the following work:
+
+- Kev and Kev-4B, by Jared Palmer. Apache-2.0. https://github.com/jaredpalmer/kev
+- Qwen3.5-4B-Base, by the Qwen team. Apache-2.0. https://huggingface.co/Qwen/Qwen3.5-4B-Base
+- PokerBench, by Zhuang et al. (AAAI 2025). https://huggingface.co/datasets/RZ412/PokerBench
+  Used for training and testing; its data is not redistributed here.
+- PokerKit, by the University of Toronto Computer Poker Student Research Group. MIT. Used by the poker arena.
+- postflop-solver, by b-inary. AGPL-3.0. https://github.com/b-inary/postflop-solver
+  postflop/solver_cli/ links it and is therefore AGPL-3.0.

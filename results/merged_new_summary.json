@@ -1,0 +1,45 @@
+{
+ "run": "/workspace/poker/runs/kev4b-merged",
+ "tag": "merged_new",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "preflopnew": {
+  "n": 1000,
+  "exact_match": 0.918,
+  "action_accuracy": 0.923,
+  "by_street": {
+   "preflop": {
+    "n": 1000,
+    "exact": 0.918,
+    "action": 0.923
+   }
+  },
+  "latency_ms_median": 136.5654249675572,
+  "latency_ms_p95": 168.4541068971157,
+  "wall_s": 143.33482694625854
+ },
+ "postflopnew": {
+  "n": 10000,
+  "exact_match": 0.8777,
+  "action_accuracy": 0.8818,
+  "by_street": {
+   "Flop": {
+    "n": 635,
+    "exact": 0.862992125984252,
+    "action": 0.8692913385826772
+   },
+   "River": {
+    "n": 5268,
+    "exact": 0.8785117691723614,
+    "action": 0.8804100227790432
+   },
+   "Turn": {
+    "n": 4097,
+    "exact": 0.8789358066878203,
+    "action": 0.8855259946302172
+   }
+  },
+  "latency_ms_median": 143.1152371224016,
+  "latency_ms_p95": 167.9892879910767,
+  "wall_s": 1456.2277734279633
+ }
+}

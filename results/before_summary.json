@@ -1,0 +1,45 @@
+{
+ "run": "jaredpalmer/kev-4b",
+ "tag": "before",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "preflop": {
+  "n": 1000,
+  "exact_match": 0.458,
+  "action_accuracy": 0.465,
+  "by_street": {
+   "preflop": {
+    "n": 1000,
+    "exact": 0.458,
+    "action": 0.465
+   }
+  },
+  "latency_ms_median": 56.12075421959162,
+  "latency_ms_p95": 59.109535068273544,
+  "wall_s": 119.30037903785706
+ },
+ "postflop": {
+  "n": 10000,
+  "exact_match": 0.4444,
+  "action_accuracy": 0.4521,
+  "by_street": {
+   "Flop": {
+    "n": 635,
+    "exact": 0.28818897637795277,
+    "action": 0.28976377952755905
+   },
+   "River": {
+    "n": 5268,
+    "exact": 0.4629840546697039,
+    "action": 0.4629840546697039
+   },
+   "Turn": {
+    "n": 4097,
+    "exact": 0.4447156455943373,
+    "action": 0.46326580424701
+   }
+  },
+  "latency_ms_median": 56.3923129811883,
+  "latency_ms_p95": 59.003503061831,
+  "wall_s": 569.5522756576538
+ }
+}

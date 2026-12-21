@@ -1,0 +1,45 @@
+{
+ "run": "/workspace/poker/runs/kev4b-full",
+ "tag": "after_full",
+ "gpu": "NVIDIA GeForce RTX 5090",
+ "preflop": {
+  "n": 1000,
+  "exact_match": 0.917,
+  "action_accuracy": 0.92,
+  "by_street": {
+   "preflop": {
+    "n": 1000,
+    "exact": 0.917,
+    "action": 0.92
+   }
+  },
+  "latency_ms_median": 41.03852063417435,
+  "latency_ms_p95": 41.64496064186096,
+  "wall_s": 44.00518488883972
+ },
+ "postflop": {
+  "n": 10000,
+  "exact_match": 0.8811,
+  "action_accuracy": 0.8854,
+  "by_street": {
+   "Flop": {
+    "n": 635,
+    "exact": 0.8708661417322835,
+    "action": 0.8771653543307086
+   },
+   "River": {
+    "n": 5268,
+    "exact": 0.8830675778283978,
+    "action": 0.8849658314350797
+   },
+   "Turn": {
+    "n": 4097,
+    "exact": 0.8801562118623383,
+    "action": 0.8872345618745423
+   }
+  },
+  "latency_ms_median": 41.340868920087814,
+  "latency_ms_p95": 41.76542907953262,
+  "wall_s": 413.87679266929626
+ }
+}

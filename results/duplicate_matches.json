@@ -1,0 +1,75 @@
+{
+ "6max": {
+  "kev4b-full": {
+   "deals": 437,
+   "hands": 2622,
+   "bb_per_100": 10.3,
+   "se_bb_per_100": 11.9
+  },
+  "kev4b-spin": {
+   "deals": 529,
+   "hands": 3174,
+   "bb_per_100": 7.5,
+   "se_bb_per_100": 12.6
+  },
+  "kev4b-merged": {
+   "deals": 824,
+   "hands": 4944,
+   "bb_per_100": 6.1,
+   "se_bb_per_100": 10.1
+  },
+  "kev4b-merged3": {
+   "deals": 469,
+   "hands": 2814,
+   "bb_per_100": 6.9,
+   "se_bb_per_100": 12.0
+  },
+  "kev4b-merged4": {
+   "deals": 1500,
+   "hands": 9000,
+   "bb_per_100": 6.8,
+   "se_bb_per_100": 7.1
+  }
+ },
+ "varied": {
+  "kev4b-full": {
+   "deals": 436,
+   "hands": 2616,
+   "bb_per_100": 9.6,
+   "se_bb_per_100": 10.5
+  },
+  "kev4b-spin": {
+   "deals": 523,
+   "hands": 3138,
+   "bb_per_100": 5.1,
+   "se_bb_per_100": 11.4
+  },
+  "kev4b-merged": {
+   "deals": 822,
+   "hands": 4932,
+   "bb_per_100": 11.2,
+   "se_bb_per_100": 8.3
+  },
+  "kev4b-merged3": {
+   "deals": 467,
+   "hands": 2802,
+   "bb_per_100": 7.4,
+   "se_bb_per_100": 11.1
+  },
+  "kev4b-merged4": {
+   "deals": 1492,
+   "hands": 8952,
+   "bb_per_100": 12.7,
+   "se_bb_per_100": 5.1
+  }
+ },
+ "_about": {
+  "format": "duplicate 6-max: every deal is played 6 times with the model rotated through all six seats",
+  "opponents": "Reg80, Reg80, Reg75, Reg75 (kev4b-full sampled at temperature 1.5 / 2.0, i.e. ~79% / ~74% solver agreement) and a rule-based tight-aggressive bot",
+  "stacks": {
+   "6max": "100 bb every seat",
+   "varied": "per-seat 15-350 bb (20% 15-40, 25% 40-80, 25% 80-130, 20% 130-220, 10% 220-350)"
+  },
+  "note": "+-1 standard error; differences between models are inside the error bars"
+ }
+}

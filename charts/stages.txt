@@ -1,0 +1,5 @@
+s4 chart lookup module written
+s4 desk shows the chart play in the Best play banner (desk restarted while idle)
+s5 chart player added to the simulator (--table chart,...)
+s5 offline 300-hand test passed: 163 chart decisions, no errors
+s4 verified: desk shows 3-handed raise-chart plays (offline test)

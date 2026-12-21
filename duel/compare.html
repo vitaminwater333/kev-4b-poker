@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{--bg:#0f1714;--panel:#16211d;--line:#27352f;--ink:#e8efe9;--mute:#93a69c;--full:#e3b04b;--spin:#5fb3d9;--merged:#c48de8;--merged3:#5ec4a8;--merged4:#e87ba4;--good:#6cc58a;--bad:#e0735f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 40px}
+h1{font-size:24px;margin:0 0 4px}.sub{color:var(--mute);margin:0 0 18px}h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.k{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.v{font-size:26px;font-weight:650;margin-top:4px;font-variant-numeric:tabular-nums}
+.small{color:var(--mute);font-size:13px}.full{color:var(--full)}.spin{color:var(--spin)}.merged{color:var(--merged)}.merged3{color:var(--merged3)}.merged4{color:var(--merged4)}.pos{color:var(--good)}.neg{color:var(--bad)}
+.bar{height:7px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:500;font-size:13px}svg{width:100%;height:260px;display:block}
+</style></head><body><div class="wrap">
+<h1>__TITLE__</h1>
+<p class="sub" id="sub">Duplicate dealing: every deal is played six times with the model in each seat; all three models get exactly the same cards, stacks and opponents (Reg80 ×2, Reg75 ×2, TAG). kev4b-merged and kev4b-merged3 are told the effective stack (merged3 also every seat's stack before the flop); the originals are not.</p>
+<h2>Each model</h2><div class="grid" id="models"></div>
+<h2>Head to head (paired by deal)</h2><div class="grid" id="pairs"></div>
+<h2>Win rate over the match</h2>
+<div class="card"><svg id="chart" viewBox="0 0 1000 260" preserveAspectRatio="none"></svg>
+<div class="small"><span class="full">━ kev4b-full</span> &nbsp; <span class="spin">━ kev4b-spin</span> &nbsp; <span class="merged">━ kev4b-merged</span> &nbsp; <span class="merged3">━ kev4b-merged3</span> &nbsp; <span class="merged4">━ kev4b-merged4</span> · cumulative bb/100 in deal order</div></div>
+<div id="bsec" hidden><h2>By the model's own starting stack</h2><div class="card"><table><thead><tr><th>stack (bb)</th><th class="full">full</th><th class="spin">spin</th><th class="merged">merged</th><th class="merged3">merged3</th><th class="merged4">merged4</th></tr></thead><tbody id="btab"></tbody></table></div></div>
+<p class="small" id="foot"></p>
+</div>
+<script>
+const $=id=>document.getElementById(id),f1=(x,d=1)=>x==null?"–":(x>0?"+":"")+x.toFixed(d),M=["full","spin","merged","merged3","merged4"];
+function draw(c){const s=$("chart");if(!c.length){s.innerHTML="";return}const ys=c.flatMap(r=>r.slice(1).filter(v=>v!=null));let lo=Math.min(0,...ys),hi=Math.max(0,...ys);if(hi-lo<10){hi+=5;lo-=5}
+ const n=c[c.length-1][0],X=x=>40+950*(x-1)/Math.max(1,n-1),Y=y=>245-230*(y-lo)/(hi-lo);
+ const path=i=>{let d="",on=false;for(const r of c){if(r[i]==null){on=false;continue}d+=(on?"L":"M")+X(r[0]).toFixed(1)+","+Y(r[i]).toFixed(1);on=true}return d};
+ s.innerHTML=`<line x1="40" x2="990" y1="${Y(0)}" y2="${Y(0)}" stroke="#3a4a43" stroke-dasharray="4 4"/><text x="4" y="${Y(hi)+10}" fill="#93a69c" font-size="12">${hi.toFixed(0)}</text><text x="4" y="${Y(lo)}" fill="#93a69c" font-size="12">${lo.toFixed(0)}</text>`
+  +M.map((m,i)=>`<path d="${path(i+1)}" fill="none" stroke="var(--${m})" stroke-width="2.2"/>`).join("")}
+const ET=x=>new Date(x*1000).toLocaleString("en-US",{timeZone:"America/New_York",weekday:"short",hour:"numeric",minute:"2-digit"})+" ET";
+function fin(m,d,X){if(m==="merged4")return X.running?"running on the RTX 5090":"";if(m==="merged3")return X.running?"running on the RTX 5090":"stopped early on request";if(m!=="merged")return "stopped (testing paused on request)";const R=d.round2&&d.round2.duel&&d.round2.duel[d.stacks==="varied"?"varied":"6max"];if(!R)return "";
+ if(R.stopped)return "stopped early on request (results kept)";if(!R.eta)return "finished";return (R.paused_until?`paused while kev4b-merged2 trains, resumes ~${ET(R.paused_until)} · `:"")+`done ~${ET(R.eta)}`}
+async function tick(){try{const d=await (await fetch("state.json",{cache:"no-store"})).json();
+ $("models").innerHTML=M.map(m=>{const X=d.models[m]||{};const p=X.target_deals?100*X.deals/X.target_deals:0;return `<div class="card"><div class="k ${m}">kev4b-${m}</div><div class="v">${f1(X.bb100)} <span class="small">bb/100</span></div>
+  <div class="small">± ${X.bb100_ci?X.bb100_ci.toFixed(1):"–"} (95%) · ${(X.deals||0).toLocaleString()} deals</div><div class="small">${fin(m,d,X)}</div><div class="bar"><i style="width:${p}%;background:var(--${m})"></i></div></div>`}).join("");
+ $("pairs").innerHTML=(d.pairs||[]).map(P=>{let v="not enough paired deals yet";if(P.diff_ci!=null){const a=P.diff_bb100-P.diff_ci,b=P.diff_bb100+P.diff_ci;v=a>0?`kev4b-${P.a} is ahead (significant)`:b<0?`kev4b-${P.b} is ahead (significant)`:"no significant difference yet"}
+  return `<div class="card"><div class="k"><span class="${P.a}">${P.a}</span> minus <span class="${P.b}">${P.b}</span></div><div class="v ${P.diff_bb100>0?"pos":P.diff_bb100<0?"neg":""}">${f1(P.diff_bb100)} <span class="small">bb/100</span></div><div class="small">± ${P.diff_ci?P.diff_ci.toFixed(1):"–"} over ${P.deals} shared deals · ${v}</div></div>`}).join("");
+ draw(d.curve||[]);
+ if(d.stacks==="varied"){$("bsec").hidden=false;$("btab").innerHTML=d.buckets.map(b=>`<tr><td>${b}</td>${M.map(m=>{const x=(d.models[m].by_bucket||{})[b]||{};return `<td class="${m}">${f1(x.bb100)}</td>`}).join("")}</tr>`).join("")}
+ $("foot").textContent=`Stacks: ${d.stacks==="varied"?"varied per seat, 15–350 bb (kev4b-merged is told min(effective, 100))":"100 bb"}. Updated ${d.now}.`;
+}catch(e){$("sub").textContent="waiting for data…"}}
+tick();setInterval(tick,10000);
+</script></body></html>

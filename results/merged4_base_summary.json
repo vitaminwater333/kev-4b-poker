@@ -1,0 +1,25 @@
+{
+ "run": "/workspace/poker/runs/kev4b-merged3",
+ "tag": "merged4_base",
+ "gpu": "NVIDIA GeForce RTX 5090",
+ "postflopshort": {
+  "n": 1842,
+  "exact_match": 0.6422366992399565,
+  "action_accuracy": 0.6444082519001085,
+  "by_street": {
+   "Flop": {
+    "n": 900,
+    "exact": 0.6477777777777778,
+    "action": 0.65
+   },
+   "Turn": {
+    "n": 942,
+    "exact": 0.6369426751592356,
+    "action": 0.6390658174097664
+   }
+  },
+  "latency_ms_median": 91.62370208650827,
+  "latency_ms_p95": 117.53795808181167,
+  "wall_s": 178.00820541381836
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "run": "/workspace/poker/runs/kev4b-merged3",
+ "tag": "merged3",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "seats": {
+  "n": 4225,
+  "exact_match": 0.973491124260355,
+  "action_accuracy": 0.9758579881656805,
+  "by_street": {
+   "preflop": {
+    "n": 4225,
+    "exact": 0.973491124260355,
+    "action": 0.9758579881656805
+   }
+  },
+  "latency_ms_median": 133.42443481087685,
+  "latency_ms_p95": 148.012655088678,
+  "wall_s": 575.0796113014221
+ },
+ "rjsizes": {
+  "n": 2000,
+  "exact_match": 0.976,
+  "action_accuracy": 0.9805,
+  "by_street": {
+   "preflop": {
+    "n": 2000,
+    "exact": 0.976,
+    "action": 0.9805
+   }
+  },
+  "latency_ms_median": 132.00686895288527,
+  "latency_ms_p95": 135.9258599113673,
+  "wall_s": 265.1575040817261
+ },
+ "rj6": {
+  "n": 2000,
+  "exact_match": 0.973,
+  "action_accuracy": 0.9775,
+  "by_street": {
+   "preflop": {
+    "n": 2000,
+    "exact": 0.973,
+    "action": 0.9775
+   }
+  },
+  "latency_ms_median": 132.0324430707842,
+  "latency_ms_p95": 134.570789989084,
+  "wall_s": 264.89724373817444
+ },
+ "6max": {
+  "n": 2000,
+  "exact_match": 0.985,
+  "action_accuracy": 0.985,
+  "by_street": {
+   "preflop": {
+    "n": 2000,
+    "exact": 0.985,
+    "action": 0.985
+   }
+  },
+  "latency_ms_median": 132.10536492988467,
+  "latency_ms_p95": 134.06017888337374,
+  "wall_s": 264.9447510242462
+ },
+ "spin": {
+  "n": 2000,
+  "exact_match": 0.967,
+  "action_accuracy": 0.9745,
+  "by_street": {
+   "preflop": {
+    "n": 2000,
+    "exact": 0.967,
+    "action": 0.9745
+   }
+  },
+  "latency_ms_median": 131.90045207738876,
+  "latency_ms_p95": 134.82159888371825,
+  "wall_s": 264.53345370292664
+ },
+ "preflopnew": {
+  "n": 1000,
+  "exact_match": 0.927,
+  "action_accuracy": 0.929,
+  "by_street": {
+   "preflop": {
+    "n": 1000,
+    "exact": 0.927,
+    "action": 0.929
+   }
+  },
+  "latency_ms_median": 131.54795998707414,
+  "latency_ms_p95": 133.17751698195934,
+  "wall_s": 131.85196900367737
+ },
+ "postflopnew": {
+  "n": 10000,
+  "exact_match": 0.866,
+  "action_accuracy": 0.8701,
+  "by_street": {
+   "Flop": {
+    "n": 635,
+    "exact": 0.8503937007874016,
+    "action": 0.8551181102362204
+   },
+   "River": {
+    "n": 5268,
+    "exact": 0.8656036446469249,
+    "action": 0.8673120728929385
+   },
+   "Turn": {
+    "n": 4097,
+    "exact": 0.8689284842567733,
+    "action": 0.8760068342689773
+   }
+  },
+  "latency_ms_median": 132.16732000000775,
+  "latency_ms_p95": 137.14735489338636,
+  "wall_s": 1329.7217535972595
+ }
+}

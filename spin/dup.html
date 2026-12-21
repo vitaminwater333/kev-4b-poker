@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Duplicate Spin</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--ground:#0e1a14;--panel:#14241c;--panel-2:#1a2e24;--line:#264034;--felt:#1f5a3e;--felt-2:#2a7350;--gold:#d9b25f;--gold-2:#f0cf85;--text:#eef3ee;--muted:#9fb3a6;--faint:#5f7568;--good:#7bd389;--queued:#2b3f35;--red:#e98a7a;
+--c0:#f0cf85;--c1:#7fb7ff;--c2:#e98a7a;
+--serif:"Cormorant Garamond",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;background:var(--ground);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.5}
+body{padding-block:28px;padding-inline:clamp(16px,4vw,48px)}.wrap{max-width:1100px;margin:0 auto;display:grid;gap:24px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:18px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4.5vw,46px);line-height:1;margin:0}h1 em{font-style:italic;color:var(--gold-2)}
+h2{font-family:var(--serif);font-weight:600;font-size:24px;margin:0 0 10px}.sub{color:var(--muted);margin:8px 0 0;max-width:68ch}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good);animation:pulse 2.2s ease-out infinite}.dot.stale{background:var(--faint);animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(123,211,137,.55)}70%{box-shadow:0 0 0 10px rgba(123,211,137,0)}100%{box-shadow:0 0 0 0 rgba(123,211,137,0)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.complete .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.complete .row b{font-family:var(--mono);font-size:28px;font-weight:500;color:var(--gold-2)}.complete .row span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.track{position:relative;height:14px;border-radius:7px;background:var(--queued);overflow:hidden;margin:10px 0}.fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:7px;background:linear-gradient(90deg,var(--felt-2),var(--gold),var(--gold-2));transition:width 1.4s}
+.players{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media (max-width:860px){.players{grid-template-columns:1fr}}
+.pc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:8px;border-top:3px solid var(--k)}
+.pc .nm{font-weight:600;display:flex;align-items:center;gap:8px}.pc .nm i{width:10px;height:10px;border-radius:50%;background:var(--k)}
+.pc .big{font-family:var(--mono);font-size:34px;line-height:1;font-variant-numeric:tabular-nums}.pc .big small{font-size:14px;color:var(--muted);margin-left:6px}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px}.kv b{font-family:var(--mono);font-weight:500;color:var(--text);font-variant-numeric:tabular-nums}
+.ci{position:relative;height:26px;margin:4px 0}.ci .ax{position:absolute;left:0;right:0;top:12px;height:2px;background:var(--queued)}.ci .fair{position:absolute;top:2px;bottom:2px;width:2px;background:var(--faint)}
+.ci .wh{position:absolute;top:10px;height:6px;border-radius:3px;background:var(--k);opacity:.45}.ci .pt{position:absolute;top:6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--k);border:2px solid var(--panel)}
+.ci .lab{position:absolute;top:-2px;font-size:10px;color:var(--faint);transform:translateX(-50%)}
+.verdict{font-size:13px}.verdict.yes{color:var(--good)}.verdict.no{color:var(--red)}.verdict.maybe{color:var(--muted)}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}@media (max-width:860px){.two{grid-template-columns:1fr}}
+.lane{background:radial-gradient(ellipse at 50% 120%,var(--felt-2),var(--felt) 45%,var(--panel) 100%);border:1px solid var(--line);border-radius:14px;box-shadow:inset 0 0 0 6px #3b2a18,inset 0 0 0 8px #6b4e2e;padding:10px}
+.lane canvas{display:block;width:100%;height:230px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--k)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:7px 8px;border-top:1px solid var(--line);font-size:14px;vertical-align:top}th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);border-top:0}
+td.num{font-family:var(--mono)}.tw{overflow-x:auto}.note{color:var(--muted);font-size:13px}
+.tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.tb{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;background:var(--panel-2)}.tb .h{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.tb .r{display:flex;justify-content:space-between}.tb .r b{font-family:var(--mono);font-weight:500}
+</style></head><body><div class="wrap">
+<header><div><h1>Duplicate <em>Spin &amp; Go</em></h1>
+<p class="sub">Every deal is played 6 times, once for each seating order, so each player gets the same cards in every seat. Card luck cancels out, and what is left is skill. 3-handed, 25bb start, blinds up every 8 hands, winner takes all.</p></div>
+<span class="live"><span class="dot" id="dot"></span><span id="lt">connecting</span></span></header>
+<section class="panel complete"><div class="row"><span>Hands played</span><b id="pct">0%</b></div><div class="track"><div class="fill" id="fill"></div></div>
+<div class="row"><span id="hands">0 hands</span><span id="sets">0 deal sets</span></div><div class="row"><span>Estimated finish (Eastern)</span><b id="fin" style="font-size:20px">-</b></div></section>
+<section class="players" id="players"></section>
+<section class="two">
+<div><h2>Win rate as deal sets finish</h2><div class="lane"><canvas id="cv"></canvas></div><div class="legend" id="legend"></div><p class="note">Share of tournaments won so far. The dashed line is a fair share, 1 in 3.</p></div>
+<div class="panel tw"><h2>Head to head</h2><table><thead><tr><th>Pair</th><th>Win-rate gap</th><th>bb/100 gap</th></tr></thead><tbody id="h2h"></tbody></table>
+<p class="note">Gaps are measured deal set by deal set, which removes card luck. A gap whose range does not cross zero is a real difference at 95% confidence.</p></div>
+</section>
+<section class="panel"><h2>Tables in play</h2><div class="tables" id="tables"></div></section>
+</div>
+<script>
+const $=s=>document.querySelector(s);function et(ms){return new Date(ms).toLocaleString("en-US",{timeZone:"America/New_York",weekday:"short",hour:"numeric",minute:"2-digit",timeZoneName:"short"})};const K=["var(--c0)","var(--c1)","var(--c2)"],KH=["#f0cf85","#7fb7ff","#e98a7a"];
+const pc=x=>x==null?"-":(100*x).toFixed(1)+"%",sg=x=>(x>=0?"+":"")+x.toFixed(1);
+function verdict(m,c,base){if(m==null||c==null)return["maybe","too early to tell"];if(m-c>base)return["yes","ahead of a fair share, beyond luck"];if(m+c<base)return["no","behind a fair share, beyond luck"];return["maybe","within luck of a fair share"]}
+async function tick(){let d;try{d=await (await fetch("state.json",{cache:"no-store"})).json()}catch(e){$("#lt").textContent="offline";return}
+if(d.empty){$("#lt").textContent="starting";return}
+$("#dot").className="dot"+(d.done?" stale":"");$("#lt").textContent=d.done?"finished":"live";
+const p=Math.min(1,d.hands/d.target_hands);$("#fill").style.width=100*p+"%";$("#pct").textContent=(100*p).toFixed(1)+"%";
+$("#hands").textContent=d.hands.toLocaleString()+" of "+d.target_hands.toLocaleString()+" hands · "+d.tournaments+" tournaments";$("#sets").textContent=d.sets+" deal sets complete";
+$("#players").innerHTML=d.players.map((n,i)=>{const s=d.stats[n];const lo=0,hi=0.7,X=v=>Math.max(0,Math.min(100,100*(v-lo)/(hi-lo)));const m=s.set_win_rate,c=s.win_ci;const[vc,vt]=verdict(m,c,1/3);
+return `<div class="pc" style="--k:${K[i]}"><div class="nm"><i></i>${n}</div><div class="big">${d.sets?pc(m):"-"}<small>${c!=null?"± "+(100*c).toFixed(1):""} win rate</small></div>
+<div class="ci"><span class="ax"></span><span class="fair" style="left:${X(1/3)}%"></span><span class="lab" style="left:${X(1/3)}%">⅓</span>${m!=null&&c!=null?`<span class="wh" style="left:${X(m-c)}%;width:${X(m+c)-X(m-c)}%"></span>`:""}${m!=null?`<span class="pt" style="left:${X(m)}%"></span>`:""}</div>
+<div class="verdict ${vc}">${vt}</div>
+<div class="kv"><span>Wins · 2nd · 3rd</span><b>${s.places.join(" · ")}</b></div><div class="kv"><span>Average finish</span><b>${s.avg_place.toFixed(2)}</b></div>
+<div class="kv"><span>bb/100</span><b>${sg(s.bb100)}${s.bb100_ci!=null?" ± "+s.bb100_ci.toFixed(1):""}</b></div><div class="kv"><span>Hands played</span><b>${s.hands.toLocaleString()}</b></div></div>`}).join("");
+$("#legend").innerHTML=d.players.map((n,i)=>`<span style="--k:${K[i]}">${n}</span>`).join("");
+$("#h2h").innerHTML=d.h2h.map(h=>{const w=h.win_ci!=null?`${sg(100*h.win_diff)} pts<br><span class="note">range ${sg(100*(h.win_diff-h.win_ci))} to ${sg(100*(h.win_diff+h.win_ci))}</span>`:"-";const b=h.bb_ci!=null?`${sg(h.bb_diff)}<br><span class="note">range ${sg(h.bb_diff-h.bb_ci)} to ${sg(h.bb_diff+h.bb_ci)}</span>`:"-";
+return `<tr><td>${h.a}<br><span class="note">vs ${h.b}</span></td><td class="num">${w}</td><td class="num">${b}</td></tr>`}).join("");
+$("#tables").innerHTML=(d.live||[]).map(l=>`<div class="tb"><div class="h">Set ${l.set} · replay ${l.replay} of 6 · blinds ${l.level[0]}/${l.level[1]}</div>${Object.entries(l.chips).map(([n,c])=>`<div class="r"><span>${n}</span><b>${(c/l.level[1]).toFixed(1)} bb</b></div>`).join("")}</div>`).join("")||'<span class="note">No tables running.</span>';
+{const el=(Date.now()-Date.parse(d.started))/1000,rate=d.hands/Math.max(el,1);
+$("#fin").textContent=d.done?"finished":(d.hands>50?et(Date.now()+Math.max(0,d.target_hands+85*d.shards-d.hands)/rate*1000)+" · "+Math.round(rate*3600).toLocaleString()+" hands/hour":"measuring speed")}
+draw(d)}
+function draw(d){const cv=$("#cv"),r=cv.getBoundingClientRect(),dp=devicePixelRatio||1;cv.width=r.width*dp;cv.height=r.height*dp;const x=cv.getContext("2d");x.scale(dp,dp);const W=r.width,H=r.height,L=40,B=22;
+x.clearRect(0,0,W,H);x.font="11px IBM Plex Mono, monospace";x.fillStyle="rgba(238,243,238,.6)";
+const n=Math.max(...d.players.map(p=>d.stats[p].curve.length));if(n<2){x.fillText("appears after 2 deal sets",L,H/2);return}
+const lo=0.1,hi=0.6,X=i=>L+(W-L-12)*i/(n-1),Y=v=>H-B-(H-B-10)*(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo);
+x.strokeStyle="rgba(238,243,238,.1)";for(const v of [0.2,0.3,0.4,0.5]){x.beginPath();x.moveTo(L,Y(v));x.lineTo(W-12,Y(v));x.stroke();x.fillText((v*100)+"%",4,Y(v)+4)}
+x.setLineDash([5,5]);x.strokeStyle="rgba(238,243,238,.45)";x.beginPath();x.moveTo(L,Y(1/3));x.lineTo(W-12,Y(1/3));x.stroke();x.setLineDash([]);
+x.fillText("set 1",L,H-6);x.fillText("set "+n,W-50,H-6);
+d.players.forEach((p,i)=>{const c=d.stats[p].curve;x.strokeStyle=KH[i];x.lineWidth=2;x.beginPath();c.forEach((v,j)=>j?x.lineTo(X(j),Y(v)):x.moveTo(X(j),Y(v)));x.stroke()})}
+tick();setInterval(tick,4000);addEventListener("resize",tick);
+</script></body></html>

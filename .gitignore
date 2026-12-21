@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.log
+*.bak*
+.env
+*token*.txt
+*api_key*.txt
+runs/
+*.safetensors
+*.pt
+postflop/solver_cli/target/
+postflop/postflop-solver/
