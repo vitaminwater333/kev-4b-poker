@@ -10,7 +10,7 @@ Spin & Go charts on top of that.**
 
 - **Crushes the PokerBench paper.** 91.7% / 88.1% exact match against the paper's 80.1% / 76.5% (fine-tuned Llama-3-8B), with half the
   parameters. Untuned, the same 4B model scored 45.8% / 44.4%, and GPT-4 scored about 54%.
-- **Best in its class.** As far as we found, the highest PokerBench exact match of any model under 14B parameters, public or not.
+- **Best in its class.** The highest published PokerBench exact match of any model under 14B parameters (kev-4b-pokerbench).
   The only higher scores we found come from Qwen3-14B fine-tunes (best: 89.9% overall against 88.4%), models 3.5 times larger that
   generate text for every decision (section 4.4).
 - **One forward pass, about 41 ms, and it can never choose an illegal move.** The model scores the legal options directly instead of
